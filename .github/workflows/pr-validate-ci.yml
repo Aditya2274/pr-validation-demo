@@ -1,0 +1,23 @@
+name: PR_Validate_CI
+
+on:
+    pull_request:
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout pull request code
+              uses: actions/checkout@v5
+    
+            - name: Setup Node.js environment
+              uses: actions/setup-node@v5
+              with:
+                node-version: 24
+            
+            - name: Install project dependencies
+              run: npm install
+    
+            - name: Run automated tests
+              run: npm test
